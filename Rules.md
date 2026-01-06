@@ -1,5 +1,3 @@
-# Rules
-
 This page documents all optimization rules provided by Datapack Optimization Helper.
 
 ## Table of Contents
