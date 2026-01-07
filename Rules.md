@@ -132,9 +132,9 @@ Detects unnecessary execute subcommands that have no effect.
 
 ```mcfunction
 # Before
-execute at @s run setblock ~ ~ ~ stone
+execute positioned 0 0 0 at @s run setblock ~ ~ ~ stone
 
-# After (when executor position equals @s position)
+# After
 setblock ~ ~ ~ stone
 ```
 
