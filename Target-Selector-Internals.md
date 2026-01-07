@@ -108,7 +108,7 @@ else:
 
 The `CONDITION_CHECK` function checks whether the given entity satisfies conditions in the following order, and if all conditions are met, the entity is added to the "result list".
 
-```lua
+```kotlin
 1. (if selector is @n or @e) Check if this entity is alive
 2. Check in the order placed in selector: name, team, tag, predicate, nbt, gamemode, scores, type*, advancements
 3. x_rotation check
