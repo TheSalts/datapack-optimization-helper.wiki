@@ -227,6 +227,9 @@ Selectors without dimension constraints will search across all dimensions, causi
 
 Having `x`, `y`, `z`, `dx`, `dy`, `dz`, or `distance` limits the search dimension, improving speed.
 
+> [!NOTE]
+> `dx`, `dy`, `dz`, `distance` also limit chunks, providing slightly better performance.
+
 **Example:**
 
 ```mcfunction
@@ -247,7 +250,7 @@ Placing the `type` argument at the end is slightly faster.
 
 > [!NOTE]
 > When checking selectors, the game first filters entities by `type`, then checks the remaining arguments against those entities. If `type` is placed at the end, redundant checks can be minimized.
-> For more details, see [here](https://gist.github.com/tryashtar/0c3adfddbf885f581476fee0d524cef3).
+> For more details, see [here](https://github.com/TheSalts/datapack-optimization-helper/wiki/Target-Selector-Internals).
 
 **Example:**
 
