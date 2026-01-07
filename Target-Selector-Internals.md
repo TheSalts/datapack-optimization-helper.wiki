@@ -96,7 +96,7 @@ else:
     (xMin, yMin, zMin, xMax, yMax, zMax) /= 16
     for (int x = xMin; x <= xMax; x++):
         -- // LongAVLTreeSet.subSet
-        forEach (current section in [[x, 0, 0], [x + 1, 0, 0]] range of section set of current dimension):
+        forEach (current section in section set of current dimension where [x, 0, 0] <= section < [x + 1, 0, 0]):
             y = y coordinate of current section
             z = z coordinate of current section
             if (yMin <= y <= yMax and zMin <= z <= zMax):
