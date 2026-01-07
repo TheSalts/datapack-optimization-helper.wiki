@@ -7,7 +7,7 @@ It does not distinguish between pre/post parsing and integrates various elements
 
 ### Prerequisites
 
-1. Basic programming syntax (if, else, foreach, function)
+1. Basic programming syntax (if, else, forEach, function)
 2. AABB (essential for understanding dx, dy, dz, distance related logic)
 
 ## Processing Order
@@ -16,7 +16,7 @@ It does not distinguish between pre/post parsing and integrates various elements
 
 When a selector is invoked, the following `FIND_ENTITIES` function is executed.
 
-```rust
+```js
 
 if (@a):
     if (no limit): limit = 2147483647
@@ -42,7 +42,7 @@ if (any of dx, dy, dz exists):
     if (no dy): dy = 0
     if (no dz): dz = 0
     Create AABB of size [[min(dx, 0), min(dy, 0), min(dz, 0)], [max(dx, 0) + 1, max(dy, 0) + 1, max(dz, 0) + 1]]
-elseif (distance max is specified):
+else if (distance max is specified):
     r = max distance
     Create AABB of size [[-r, -r, -r], [r + 1, r + 1, r + 1]]
 
@@ -51,13 +51,13 @@ if (any of @a, @r, @p, type = player, advancements = {...}*, level, gamemode exi
     if (@s):
         if (executor type == player):
             CONDITION_CHECK(executor)
-    elseif (any of x, y, z, dx, dy, dz, distance exists):
+    else if (any of x, y, z, dx, dy, dz, distance exists):
         // ServerLevel.getPlayers
-        foreach (current player in all players list of context dimension):
+        forEach (current player in all players list of context dimension):
             CONDITION_CHECK(current player)
     else:
         // PlayerList.getPlayers
-        foreach (current player in all players list of server):
+        forEach (current player in all players list of server):
             CONDITION_CHECK(current player)
 else:
     if (@s):
@@ -68,21 +68,21 @@ else:
             dimension list = [current context dimension]
         else:
             dimension list = all dimensions list of server
-        foreach (current dimension in dimension list):
+        forEach (current dimension in dimension list):
             if (AABB range exists):
                 // EntitySectionStorage.getEntities
-                foreach (current section in sections near AABB range in current dimension***):
-                    foreach (current entity in all entities list of current section):
+                forEach (current section in sections near AABB range in current dimension***):
+                    forEach (current entity in all entities list of current section):
                         if (current entity type == type**):
                             if (current entity hitbox intersects with AABB):
                                 CONDITION_CHECK(current entity)
                                 if (current entity type is ender dragon):
-                                    foreach (part in dragon parts of current entity):
+                                    forEach (part in dragon parts of current entity):
                                         if (part type == type**):
                                             CONDITION_CHECK(part)
             else:
                 // EntityLookup.getEntities
-                foreach (current entity in all entities list of context dimension):
+                forEach (current entity in all entities list of context dimension):
                     if (current entity type == type**):
                         CONDITION_CHECK(current entity)
 
@@ -96,7 +96,7 @@ else:
     (xMin, yMin, zMin, xMax, yMax, zMax) /= 16
     for (int x = xMin; x <= xMax; x++):
         // LongAVLTreeSet.subSet
-        foreach (current section in [[x, 0, 0], [x + 1, 0, 0]] range of section set of current dimension):
+        forEach (current section in [[x, 0, 0], [x + 1, 0, 0]] range of section set of current dimension):
             y = y coordinate of current section
             z = z coordinate of current section
             if (yMin <= y <= yMax and zMin <= z <= zMax):
@@ -108,7 +108,7 @@ else:
 
 The `CONDITION_CHECK` function checks whether the given entity satisfies conditions in the following order, and if all conditions are met, the entity is added to the "result list".
 
-```rust
+```js
 1. (if selector is @n or @e) Check if this entity is alive
 2. Check in the order placed in selector: name, team, tag, predicate, nbt, gamemode, scores, type*, advancements
 3. x_rotation check
@@ -131,7 +131,7 @@ The `CONDITION_CHECK` function checks whether the given entity satisfies conditi
 
 After the `FIND_ENTITIES` function completes, the completed "result list" goes through the following process before being finally returned.
 
-```rust
+```js
 1. sort
 2. limit
 ```
