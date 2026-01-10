@@ -20,11 +20,12 @@ This page documents all optimization rules provided by Datapack Optimization Hel
 -   [target-selector-no-dimension](#target-selector-no-dimension)
 -   [target-selector-type-order](#target-selector-type-order)
 
-### Unreachable Code
+### Code Analysis
 
 -   [unreachable-code](#unreachable-code)
 -   [unreachable-condition](#unreachable-condition)
 -   [always-pass-condition](#always-pass-condition)
+-   [infinite-recursion](#infinite-recursion)
 
 ### Others
 
@@ -227,8 +228,7 @@ Selectors without dimension constraints will search across all dimensions, causi
 
 Having `x`, `y`, `z`, `dx`, `dy`, `dz`, or `distance` limits the search dimension, improving speed.
 
-> [!NOTE]
-> `dx`, `dy`, `dz`, `distance` also limit chunks, providing slightly better performance.
+> [!NOTE] > `dx`, `dy`, `dz`, `distance` also limit chunks, providing slightly better performance.
 
 **Example:**
 
@@ -323,6 +323,20 @@ execute if score #foo obj matches 5 run say hello
 scoreboard players set #foo obj 5
 # The condition below is always true (5 is not 10)
 execute unless score #foo obj matches 10 run say hello
+```
+
+**Auto-fix:** No
+
+---
+
+## infinite-recursion
+
+Detects functions that may cause infinite recursion.
+
+**Example:**
+
+```mcfunction
+function namespace:self
 ```
 
 **Auto-fix:** No
