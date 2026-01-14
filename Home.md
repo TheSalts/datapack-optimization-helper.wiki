@@ -3,7 +3,7 @@
 ## Documentation
 
 -   [Rules](https://github.com/TheSalts/datapack-optimization-helper/wiki/Rules) - All optimization rules explained
--   [Target Selector Internals](https://github.com/TheSalts/datapack-optimization-helper/wiki/Target-Selector-Internals)
+-   [Target Selector Internals](https://github.com/TheSalts/datapack-optimization-helper/wiki/Target-Selector-Internal-Logic)
 
 ## 문서
 

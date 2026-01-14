@@ -1,4 +1,4 @@
-# Target Selector Internals
+# Target Selector Internal Logic
 
 ## Overview
 

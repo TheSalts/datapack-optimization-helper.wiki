@@ -2,7 +2,7 @@
 
 -   [Home](https://github.com/TheSalts/datapack-optimization-helper/wiki/Home)
 -   [Rules](https://github.com/TheSalts/datapack-optimization-helper/wiki/Rules)
--   [Target Selector Internals](https://github.com/TheSalts/datapack-optimization-helper/wiki/Target-Selector-Internals)
+-   [Target Selector Internals](https://github.com/TheSalts/datapack-optimization-helper/wiki/Target-Selector-Internal-Logic)
 
 # 한국어
 
