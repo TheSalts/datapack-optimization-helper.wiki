@@ -250,7 +250,7 @@ Placing the `type` argument at the end is slightly faster.
 
 > [!NOTE]
 > When checking selectors, the game first filters entities by `type`, then checks the remaining arguments against those entities. If `type` is placed at the end, redundant checks can be minimized.
-> For more details, see [here](https://github.com/TheSalts/datapack-optimization-helper/wiki/Target-Selector-Internals).
+> For more details, see [here](https://github.com/TheSalts/datapack-optimization-helper/wiki/Target-Selector-Internal-Logic).
 
 **Example:**
 
