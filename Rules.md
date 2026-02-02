@@ -348,6 +348,7 @@ function namespace:self
 Using `#` when using scoreboards improves performance because it is processed first during selector parsing.
 
 <details>
+
 The code that processes the `target` part of the scoreboard in Minecraft is as follows:
 
 ```java
