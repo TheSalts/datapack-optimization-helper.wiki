@@ -4,34 +4,34 @@ This page documents all optimization rules provided by Datapack Optimization Hel
 
 ### Execute
 
--   [execute-run-redundant](#execute-run-redundant)
--   [execute-run-redundant-nested](#execute-run-redundant-nested)
--   [execute-run-redundant-run-execute](#execute-run-redundant-run-execute)
--   [execute-as-s-redundant](#execute-as-s-redundant)
--   [execute-duplicate](#execute-duplicate)
--   [execute-unnecessary](#execute-unnecessary)
--   [execute-group](#execute-group)
--   [execute-as-if-entity-s-merge](#execute-as-if-entity-s-merge)
--   [execute-as-if-entity-s-convert](#execute-as-if-entity-s-convert)
+- [execute-run-redundant](#execute-run-redundant)
+- [execute-run-redundant-nested](#execute-run-redundant-nested)
+- [execute-run-redundant-run-execute](#execute-run-redundant-run-execute)
+- [execute-as-s-redundant](#execute-as-s-redundant)
+- [execute-duplicate](#execute-duplicate)
+- [execute-unnecessary](#execute-unnecessary)
+- [execute-group](#execute-group)
+- [execute-as-if-entity-s-merge](#execute-as-if-entity-s-merge)
+- [execute-as-if-entity-s-convert](#execute-as-if-entity-s-convert)
 
 ### Target Selector
 
--   [target-selector-no-type](#target-selector-no-type)
--   [target-selector-no-dimension](#target-selector-no-dimension)
--   [target-selector-type-order](#target-selector-type-order)
+- [target-selector-no-type](#target-selector-no-type)
+- [target-selector-no-dimension](#target-selector-no-dimension)
+- [target-selector-type-order](#target-selector-type-order)
 
 ### Code Analysis
 
--   [unreachable-code](#unreachable-code)
--   [unreachable-condition](#unreachable-condition)
--   [always-pass-condition](#always-pass-condition)
--   [infinite-recursion](#infinite-recursion)
+- [unreachable-code](#unreachable-code)
+- [unreachable-condition](#unreachable-condition)
+- [always-pass-condition](#always-pass-condition)
+- [infinite-recursion](#infinite-recursion)
 
 ### Others
 
--   [scoreboard-fake-player-missing-hash](#scoreboard-fake-player-missing-hash)
--   [return-run-duplicate](#return-run-duplicate)
--   [nbt-items-use-if-items](#nbt-items-use-if-items)
+- [scoreboard-fake-player-missing-hash](#scoreboard-fake-player-missing-hash)
+- [return-run-duplicate](#return-run-duplicate)
+- [nbt-items-use-if-items](#nbt-items-use-if-items)
 
 ---
 
@@ -345,9 +345,65 @@ function namespace:self
 
 ## scoreboard-fake-player-missing-hash
 
-Adding `#` to scoreboard fake players improves performance as they are processed first during selector parsing.
+Using `#` when using scoreboards improves performance because it is processed first during selector parsing.
 
-This rule is disabled by default since the performance difference is negligible in singleplayer and you may not want to use it for debugging purposes.
+<details>
+The code that processes the `target` part of the scoreboard in Minecraft is as follows:
+
+```java
+if (text.equals("*")) {
+    return (sender, wildcard) -> {
+        Collection<ScoreHolder> results = (Collection<ScoreHolder>)wildcard.get();
+        if (results.isEmpty()) {
+            throw ERROR_NO_RESULTS.create();
+        } else {
+            return results;
+        }
+    };
+} else {
+    List<ScoreHolder> nameOnlyHolder = List.of(ScoreHolder.forNameOnly(text));
+    if (text.startsWith("#")) {
+       return (sender, wildcard) -> nameOnlyHolder;
+    } else {
+       try {
+          UUID uuid = UUID.fromString(text);
+          return (sender, wildcard) -> {
+             MinecraftServer server = sender.getServer();
+             ScoreHolder firstResult = null;
+             List<ScoreHolder> moreResults = null;
+             for (ServerLevel level : server.getAllLevels()) {
+                Entity entity = level.getEntity(uuid);
+                if (entity != null) {
+                   if (firstResult == null) {
+                      firstResult = entity;
+                   } else {
+                      if (moreResults == null) {
+                         moreResults = new ArrayList();
+                         moreResults.add(firstResult);
+                      }
+                      moreResults.add(entity);
+                   }
+                }
+             }
+             if (moreResults != null) {
+                return moreResults;
+             } else {
+                return firstResult != null ? List.of(firstResult) : nameOnlyHolder;
+             }
+          };
+       }
+    // ...
+```
+
+Because of the `if (text.startsWith("#"))` part, if the target name starts with `#`, the check for UUIDs, target selectors, etc. is skipped and it returns immediately, making performance slightly faster.
+
+[Source Code](https://mcsrc.dev/#1/1.21.11_unobfuscated/net/minecraft/commands/arguments/ScoreHolderArgument#L114)
+
+</details>
+
+</br>
+
+The performance difference is not significant in singleplayer, and it is disabled by default as you may choose not to use it for debugging purposes.
 
 **Example:**
 
