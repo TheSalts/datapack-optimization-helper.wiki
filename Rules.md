@@ -393,6 +393,7 @@ if (text.equals("*")) {
           };
        }
     // ...
+
 ```
 
 Because of the `if (text.startsWith("#"))` part, if the target name starts with `#`, the check for UUIDs, target selectors, etc. is skipped and it returns immediately, making performance slightly faster.
