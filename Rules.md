@@ -30,6 +30,8 @@ This page documents all optimization rules provided by Datapack Optimization Hel
 ### Others
 
 - [scoreboard-fake-player-missing-hash](#scoreboard-fake-player-missing-hash)
+- [scoreboard-divide-by-zero](#scoreboard-divide-by-zero)
+- [scoreboard-overflow](#scoreboard-overflow)
 - [return-run-duplicate](#return-run-duplicate)
 - [nbt-items-use-if-items](#nbt-items-use-if-items)
 
@@ -415,6 +417,37 @@ scoreboard players set const 100
 
 # After
 scoreboard players set #const 100
+```
+
+**Auto-fix:** No
+
+---
+
+## scoreboard-divide-by-zero
+
+Detects division by zero in scoreboard operations.
+
+**Example:**
+
+```mcfunction
+scoreboard players set #zero obj 0
+scoreboard players operation #foo obj /= #zero obj
+```
+
+**Auto-fix:** No
+
+---
+
+## scoreboard-overflow
+
+Detects scoreboard values that exceed the 32-bit integer range (-2,147,483,648 to 2,147,483,647).
+
+**Example:**
+
+```mcfunction
+scoreboard players set #foo obj 2000000000
+scoreboard players add #foo obj 2000000000
+# #foo = -294967296
 ```
 
 **Auto-fix:** No
