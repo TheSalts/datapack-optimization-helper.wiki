@@ -351,7 +351,7 @@ function namespace:self
 
 Detects calls to a macro function (a function containing `$`-prefixed lines) without a `with` clause or `{...}` arguments.
 
-Calling a macro function without arguments will cause a runtime error.
+Calling a macro function without arguments will silently skip execution of the function.
 
 **Example:**
 
