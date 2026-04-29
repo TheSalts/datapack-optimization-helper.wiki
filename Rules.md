@@ -26,6 +26,7 @@ This page documents all optimization rules provided by Datapack Optimization Hel
 - [unreachable-condition](#unreachable-condition)
 - [always-pass-condition](#always-pass-condition)
 - [infinite-recursion](#infinite-recursion)
+- [macro-function-without-with](#macro-function-without-with)
 
 ### Others
 
@@ -34,6 +35,7 @@ This page documents all optimization rules provided by Datapack Optimization Hel
 - [scoreboard-overflow](#scoreboard-overflow)
 - [return-run-duplicate](#return-run-duplicate)
 - [nbt-items-use-if-items](#nbt-items-use-if-items)
+- [naming-convention](#naming-convention)
 
 ---
 
@@ -345,6 +347,33 @@ function namespace:self
 
 ---
 
+## macro-function-without-with
+
+Detects calls to a macro function (a function containing `$`-prefixed lines) without a `with` clause or `{...}` arguments.
+
+Calling a macro function without arguments will cause a runtime error.
+
+**Example:**
+
+```mcfunction
+# greet.mcfunction (macro function)
+$say Hello, $(name)!
+```
+
+```mcfunction
+# Before
+function namespace:greet
+
+# After
+function namespace:greet {name:"world"}
+# or
+function namespace:greet with storage namespace:data
+```
+
+**Auto-fix:** No
+
+---
+
 ## scoreboard-fake-player-missing-hash
 
 Using `#` when using scoreboards improves performance because it is processed first during selector parsing.
@@ -484,6 +513,62 @@ execute if data entity @s Inventory[{Slot:0b,id:"minecraft:diamond"}] run say he
 
 # After
 execute if items entity @s container.0 minecraft:diamond run say hello
+```
+
+**Auto-fix:** No
+
+---
+
+## naming-convention
+
+Warns when scoreboard objective, tag, or team names do not match the configured pattern.
+
+Configurable per-project via `namingConvention.scoreboardObjective` / `namingConvention.tag` / `namingConvention.team` in `datapack.config.json`.
+
+**Supported patterns**
+
+| Pattern                |
+| ---------------------- |
+| `camelCase`            |
+| `snake_case`           |
+| `PascalCase`           |
+| `kebab-case`           |
+| `SCREAMING_SNAKE_CASE` |
+| Regex                  |
+
+**Example:**
+
+```jsonc
+// datapack.config.json
+{
+  "namingConvention": {
+    "scoreboardObjective": "snake_case",
+    "tag": "snake_case",
+    "team": "snake_case",
+  },
+}
+```
+
+```mcfunction
+# Before (camelCase does not match the snake_case pattern)
+scoreboard objectives add myObjective dummy
+tag @s add myTag
+team add myTeam
+
+# After
+scoreboard objectives add my_objective dummy
+tag @s add my_tag
+team add my_team
+```
+
+Besides the patterns above, you can also specify with a regular expression:
+
+```jsonc
+{
+  "namingConvention": {
+    "scoreboardObjective": "^[a-z][a-z0-9_]*$",
+  },
+}
 ```
 
 **Auto-fix:** No
